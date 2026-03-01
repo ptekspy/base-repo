@@ -1,0 +1,32 @@
+{
+  "name": "@stratum-index/prisma",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client/client.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "prisma:generate": "prisma generate --config ./prisma.config.ts",
+    "prisma:migrate": "prisma migrate dev --config ./prisma.config.ts",
+    "prisma:push": "prisma db push --config ./prisma.config.ts",
+    "prisma:studio": "prisma studio --config ./prisma.config.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.4.2"
+  },
+  "devDependencies": {
+    "@stratum-index/eslint-config": "workspace:*",
+    "@stratum-index/typescript-config": "workspace:*",
+    "@stratum-index/vitest-config": "workspace:*",
+    "@types/node": "^22.15.3",
+    "dotenv": "^16.6.1",
+    "eslint": "^10.0.2",
+    "prisma": "^7.4.2",
+    "typescript": "5.9.2",
+    "vitest": "^4.0.18"
+  }
+}

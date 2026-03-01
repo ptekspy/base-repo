@@ -8,23 +8,22 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "generate:schema": "DOTENV_CONFIG_PATH=../../.env pnpm dlx auth@latest generate --config ./src/auth.ts --output ../prisma/src/models/user.prisma --yes"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.4.2",
+    "@better-auth/stripe": "^1.5.0",
     "@stratum-index/prisma": "workspace:*",
     "@stratum-index/utils": "workspace:*",
     "better-auth": "^1.5.0",
     "dotenv": "^16.6.1",
-    "pg": "^8.19.0"
+    "stripe": "^20.0.0"
   },
   "devDependencies": {
     "@stratum-index/eslint-config": "workspace:*",
     "@stratum-index/typescript-config": "workspace:*",
     "@stratum-index/vitest-config": "workspace:*",
-    "@types/pg": "^8.18.0",
     "eslint": "^10.0.2",
-    "prisma": "^7.4.2",
     "typescript": "5.9.2",
     "vitest": "^4.0.18"
   }

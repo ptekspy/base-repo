@@ -6,7 +6,7 @@ import { getRepoRootEnvPath } from "./src/getRepoRootEnvPath";
 loadEnvironment({ path: getRepoRootEnvPath() });
 
 export default defineConfig({
-  schema: "./src/schema.prisma",
+  schema: "./src/",
   migrations: {
     path: "./src/migrations",
   },

@@ -29,9 +29,9 @@ export const auth = betterAuth({
                 enabled: true,
                 plans: [
                     {
-                        name: "monthly_analysis", // the name of the plan, it'll be automatically lower cased when stored in the database
-                        priceId: "price_1234567890", // the price ID from stripe
-                        annualDiscountPriceId: "price_1234567890", // (optional) the price ID for annual billing with a discount
+                        name: process.env.STRIPE_SUBSCRIPTION_ONE_NAME!, // the name of the plan, it'll be automatically lower cased when stored in the database
+                        priceId: process.env.STRIPE_SUBSCRIPTION_ONE_PRICE_ID!, // the price ID from stripe
+                        annualDiscountPriceId: process.env.STRIPE_SUBSCRIPTION_ONE_PRICE_ID_ANNUAL!, // (optional) the price ID for annual billing with a discount
                     }
                 ]
             }

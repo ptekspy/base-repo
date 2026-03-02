@@ -3,7 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./number": "./src/number.ts"
+    "./number": "./src/number.ts",
+    "./user": "./src/user.ts",
+    "./auth": "./src/auth.ts",
+    "./client/getQueryClient": "./src/client/getQueryClient.ts",
+    "./client/provider": "./src/client/provider.tsx"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
@@ -12,6 +16,7 @@
   },
   "dependencies": {
     "@stratum-index/api": "workspace:*",
+    "@stratum-index/auth": "workspace:*",
     "@tanstack/react-query": "^5.90.21",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"

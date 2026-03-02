@@ -1,5 +1,5 @@
 import Image, { type ImageProps } from "next/image";
-import { Button } from "@stratum-index/ui/button";
+import { Button } from "@stratum-index/ui/shared/button";
 import styles from "./page.module.css";
 
 type Props = Omit<ImageProps, "src"> & {

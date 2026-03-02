@@ -3,12 +3,17 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./number": "./src/number.ts"
+    "./number": "./src/number.ts",
+    "./user": "./src/user.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "@stratum-index/auth": "workspace:*",
+    "next": "16.1.5"
   },
   "devDependencies": {
     "@stratum-index/eslint-config": "workspace:*",

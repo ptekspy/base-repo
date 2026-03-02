@@ -4,7 +4,12 @@ import { siteBrand } from "./brand";
 import { footerSections } from "./footer";
 import { featuresPageContent, marketingFeatures } from "./features";
 import { homeFeaturePreview, homeHighlights, homeHero } from "./home";
-import { cookiePolicy, privacyPolicy, termsAndConditions } from "./legal";
+import {
+  cookieConsentBannerContent,
+  cookiePolicy,
+  privacyPolicy,
+  termsAndConditions,
+} from "./legal";
 import {
   adminMenuLinks,
   publicNavLinks,
@@ -99,6 +104,14 @@ describe("site content contracts", () => {
         expect(section.paragraphs.length).toBeGreaterThan(0);
       });
     });
+  });
+
+  it("defines cookie consent banner copy", () => {
+    expect(cookieConsentBannerContent.title.length).toBeGreaterThan(0);
+    expect(cookieConsentBannerContent.description.length).toBeGreaterThan(0);
+    expect(cookieConsentBannerContent.actionLabel.length).toBeGreaterThan(0);
+    expect(cookieConsentBannerContent.policyLabel.length).toBeGreaterThan(0);
+    expect(cookieConsentBannerContent.policyHref).toBe("/cookie-policy");
   });
 
   it("defines dashboard and internal sidebar links", () => {

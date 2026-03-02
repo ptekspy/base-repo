@@ -1,5 +1,7 @@
-import "dotenv/config";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 
+import { config as loadDotenv } from "dotenv";
 import Stripe from "stripe";
 import { stripe } from "@better-auth/stripe";
 import { betterAuth } from "better-auth";
@@ -14,6 +16,20 @@ import {
   sendVerificationAuthEmail,
   validateAuthEmailTransportConfig,
 } from "./email/sendAuthEmail";
+
+const dotenvCandidates = [
+  resolve(process.cwd(), ".env"),
+  resolve(process.cwd(), "../../.env"),
+];
+
+for (const dotenvPath of dotenvCandidates) {
+  if (!existsSync(dotenvPath)) {
+    continue;
+  }
+
+  loadDotenv({ path: dotenvPath });
+  break;
+}
 
 validateAuthEmailTransportConfig();
 

@@ -10,6 +10,14 @@ export interface LegalDocument {
   readonly sections: readonly LegalSection[];
 }
 
+export interface CookieConsentBannerContent {
+  readonly title: string;
+  readonly description: string;
+  readonly actionLabel: string;
+  readonly policyLabel: string;
+  readonly policyHref: string;
+}
+
 export const privacyPolicy: LegalDocument = {
   title: "Privacy Policy",
   intro: [
@@ -171,4 +179,13 @@ export const cookiePolicy: LegalDocument = {
       ],
     },
   ],
+};
+
+export const cookieConsentBannerContent: CookieConsentBannerContent = {
+  title: "Cookie Consent Required",
+  description:
+    "We use essential cookies to run authentication, maintain secure sessions, and keep the product functional. Please accept cookies to continue.",
+  actionLabel: "Accept cookies",
+  policyLabel: "Review cookie policy",
+  policyHref: "/cookie-policy",
 };

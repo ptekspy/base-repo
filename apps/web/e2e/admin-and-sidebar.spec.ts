@@ -1,6 +1,8 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
 import { signInWithEmailSession } from "./utils/auth-session";
+import { cleanupE2EUsers } from "./utils/db-cleanup";
+import { acceptCookieConsent } from "./utils/cookie-consent";
 import { E2E_ADMIN_EMAIL, E2E_ADMIN_PASSWORD } from "./utils/env";
 
 const ensureAdminUser = async (request: APIRequestContext): Promise<void> => {
@@ -10,6 +12,13 @@ const ensureAdminUser = async (request: APIRequestContext): Promise<void> => {
     throw new Error(`Unable to create admin user: ${response.status()} ${body}`);
   }
 };
+
+test.afterEach(async ({ request }) => {
+  await cleanupE2EUsers({
+    request,
+    emails: [E2E_ADMIN_EMAIL],
+  });
+});
 
 test("admin user can access internal routes and sees internal nav entry", async ({
   page,
@@ -28,6 +37,7 @@ test("admin user can access internal routes and sees internal nav entry", async 
   });
 
   await page.goto("/dashboard");
+  await acceptCookieConsent(page);
 
   const mobileNavToggle = page.getByTestId("mobile-nav-toggle");
   if (await mobileNavToggle.isVisible()) {
@@ -66,6 +76,7 @@ test("sidebar collapsed state persists across reload on dashboard", async ({
   });
 
   await page.goto("/dashboard");
+  await acceptCookieConsent(page);
 
   const sidebar = page.getByTestId("sidebar-desktop");
   await expect(sidebar).toHaveAttribute("data-collapsed", "false");

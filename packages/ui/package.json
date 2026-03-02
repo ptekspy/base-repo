@@ -7,6 +7,7 @@
     "./shared/button": "./src/shared/button.tsx",
     "./shared/app-shell": "./src/shared/app-shell.tsx",
     "./shared/app-sidebar": "./src/shared/app-sidebar.tsx",
+    "./shared/cookie-consent-gate": "./src/shared/cookie-consent-gate.tsx",
     "./shared/global-footer": "./src/shared/global-footer.tsx",
     "./shared/global-nav": "./src/shared/global-nav.tsx",
     "./shared/input": "./src/shared/input.tsx",
@@ -35,7 +36,7 @@
     "@types/react-dom": "19.2.3",
     "eslint": "^10.0.2",
     "tailwindcss": "^4.2.1",
-    "typescript": "5.9.2",
+    "typescript": "5.9.3",
     "vitest": "^4.0.18"
   },
   "dependencies": {

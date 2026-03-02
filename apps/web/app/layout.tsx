@@ -4,6 +4,8 @@ import { cookies, headers } from "next/headers";
 
 import { auth } from "@stratum-index/auth";
 import { siteBrand } from "@stratum-index/utils/site/brand";
+import { cookieConsentBannerContent } from "@stratum-index/utils/site/legal";
+import { CookieConsentGate } from "@stratum-index/ui/shared/cookie-consent-gate";
 import { GlobalFooter } from "@stratum-index/ui/shared/global-footer";
 import { GlobalNav } from "@stratum-index/ui/shared/global-nav";
 
@@ -25,6 +27,8 @@ export const metadata: Metadata = {
 };
 
 const THEME_STORAGE_KEY = "stratum-theme";
+const COOKIE_CONSENT_COOKIE_NAME = "stratum-cookie-consent";
+const COOKIE_CONSENT_COOKIE_VALUE = "accepted";
 
 const themeInitScript = `
 (() => {
@@ -48,6 +52,8 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const savedTheme = cookieStore.get(THEME_STORAGE_KEY)?.value;
   const isDarkFromCookie = savedTheme === "dark";
+  const hasCookieConsent =
+    cookieStore.get(COOKIE_CONSENT_COOKIE_NAME)?.value === COOKIE_CONSENT_COOKIE_VALUE;
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -81,6 +87,12 @@ export default async function RootLayout({
 
             <GlobalFooter />
           </div>
+          <CookieConsentGate
+            initialAccepted={hasCookieConsent}
+            copy={cookieConsentBannerContent}
+            cookieName={COOKIE_CONSENT_COOKIE_NAME}
+            cookieValue={COOKIE_CONSENT_COOKIE_VALUE}
+          />
         </Providers>
       </body>
     </html>

@@ -32,9 +32,10 @@ export default defineConfig({
       AUTH_EMAIL_TEST_MODE: "true",
       E2E_AUTH_MAILBOX_KEY: process.env.E2E_AUTH_MAILBOX_KEY ?? "e2e-mailbox-key",
       ALLOW_ADMIN_CREATION: process.env.ALLOW_ADMIN_CREATION ?? "true",
-      ADMIN_EMAIL: process.env.ADMIN_EMAIL ?? "admin@stratum.local",
+      ADMIN_EMAIL: process.env.ADMIN_EMAIL ?? "admin.e2e@example.test",
       ADMIN_PASSWORD: process.env.ADMIN_PASSWORD ?? "password12345",
       ADMIN_NAME: process.env.ADMIN_NAME ?? "E2E Admin",
+      STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY ?? "sk_test_placeholder",
     },
   },
 });

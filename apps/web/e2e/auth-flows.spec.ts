@@ -1,6 +1,8 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 import { buildE2EEmail, defaultPassword } from "./utils/data";
+import { cleanupE2EUsers } from "./utils/db-cleanup";
+import { acceptCookieConsent } from "./utils/cookie-consent";
 import { clearMailbox, getLatestMailboxEntry } from "./utils/mailbox";
 
 const signOutViaGlobalNav = async (page: Page): Promise<void> => {
@@ -24,6 +26,7 @@ const createAndVerifyUser = async (input: {
   await clearMailbox(input.request);
 
   await input.page.goto("/sign-up");
+  await acceptCookieConsent(input.page);
   await input.page.getByTestId("sign-up-name").fill("E2E User");
   await input.page.getByTestId("sign-up-email").fill(input.email);
   await input.page.getByTestId("sign-up-password").fill(input.password);
@@ -49,16 +52,20 @@ test("sign up, verify email, and access dashboard", async ({ page, request }) =>
   await page.setViewportSize({ width: 1280, height: 900 });
   const email = buildE2EEmail("signup");
 
-  await createAndVerifyUser({
-    page,
-    request,
-    email,
-    password: defaultPassword,
-  });
+  try {
+    await createAndVerifyUser({
+      page,
+      request,
+      email,
+      password: defaultPassword,
+    });
 
-  await page.getByRole("link", { name: /dashboard/i }).click();
-  await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByTestId("dashboard-page")).toBeVisible();
+    await page.getByRole("link", { name: /dashboard/i }).click();
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page.getByTestId("dashboard-page")).toBeVisible();
+  } finally {
+    await cleanupE2EUsers({ request, emails: [email] });
+  }
 });
 
 test("forgot password, reset password, and sign in with new password", async ({
@@ -69,43 +76,47 @@ test("forgot password, reset password, and sign in with new password", async ({
   const email = buildE2EEmail("reset");
   const newPassword = "Updated!23456";
 
-  await createAndVerifyUser({
-    page,
-    request,
-    email,
-    password: defaultPassword,
-  });
+  try {
+    await createAndVerifyUser({
+      page,
+      request,
+      email,
+      password: defaultPassword,
+    });
 
-  await page.getByRole("link", { name: /dashboard/i }).click();
-  await expect(page).toHaveURL(/\/dashboard$/);
+    await page.getByRole("link", { name: /dashboard/i }).click();
+    await expect(page).toHaveURL(/\/dashboard$/);
 
-  await signOutViaGlobalNav(page);
-  await clearMailbox(request);
+    await signOutViaGlobalNav(page);
+    await clearMailbox(request);
 
-  await page.goto("/forgot-password");
-  await page.getByTestId("forgot-password-email").fill(email);
-  await page.getByTestId("forgot-password-submit").click();
-  await expect(
-    page.getByText("If this email exists in our system, check your email for the reset link"),
-  ).toBeVisible();
+    await page.goto("/forgot-password");
+    await page.getByTestId("forgot-password-email").fill(email);
+    await page.getByTestId("forgot-password-submit").click();
+    await expect(
+      page.getByText("If this email exists in our system, check your email for the reset link"),
+    ).toBeVisible();
 
-  const resetEntry = await getLatestMailboxEntry({
-    request,
-    type: "reset-password",
-    email,
-  });
+    const resetEntry = await getLatestMailboxEntry({
+      request,
+      type: "reset-password",
+      email,
+    });
 
-  await page.goto(resetEntry.url);
-  await page.getByTestId("reset-password-new").fill(newPassword);
-  await page.getByTestId("reset-password-confirm").fill(newPassword);
-  await page.getByTestId("reset-password-submit").click();
-  await expect(page.getByText("Password updated. You can now sign in.")).toBeVisible();
+    await page.goto(resetEntry.url);
+    await page.getByTestId("reset-password-new").fill(newPassword);
+    await page.getByTestId("reset-password-confirm").fill(newPassword);
+    await page.getByTestId("reset-password-submit").click();
+    await expect(page.getByText("Password updated. You can now sign in.")).toBeVisible();
 
-  await page.goto("/sign-in");
-  await page.getByTestId("sign-in-email").fill(email);
-  await page.getByTestId("sign-in-password").fill(newPassword);
-  await page.getByTestId("sign-in-submit").click();
+    await page.goto("/sign-in");
+    await page.getByTestId("sign-in-email").fill(email);
+    await page.getByTestId("sign-in-password").fill(newPassword);
+    await page.getByTestId("sign-in-submit").click();
 
-  await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByTestId("dashboard-page")).toBeVisible();
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page.getByTestId("dashboard-page")).toBeVisible();
+  } finally {
+    await cleanupE2EUsers({ request, emails: [email] });
+  }
 });

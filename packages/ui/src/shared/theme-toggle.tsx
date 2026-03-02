@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { Button } from "./button";
+
 type ThemeMode = "light" | "dark";
 
 const STORAGE_KEY = "stratum-theme";
@@ -55,16 +57,18 @@ export const ThemeToggle = () => {
   };
 
   return (
-    <button
+    <Button
       type="button"
+      variant="secondary"
+      size="sm"
       aria-label="Toggle color theme"
       aria-pressed={theme === "dark"}
       data-testid="theme-toggle"
       onClick={toggleTheme}
-      className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted shadow-soft transition-colors hover:bg-surface-2 hover:text-foreground"
+      className="gap-2 text-xs font-semibold uppercase tracking-[0.12em]"
     >
       <span className="inline-flex h-2.5 w-2.5 rounded-full bg-info-500" aria-hidden="true" />
       {theme === "dark" ? "Dark" : "Light"}
-    </button>
+    </Button>
   );
 };

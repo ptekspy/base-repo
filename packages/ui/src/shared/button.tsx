@@ -18,7 +18,7 @@ const buttonVariants = cva(
           "border border-transparent bg-transparent text-muted hover:border-border hover:bg-surface-2 hover:text-foreground",
       },
       size: {
-        md: "h-9 px-3",
+        sm: "h-9 px-3",
         md: "h-10 px-4",
         lg: "h-11 px-6 text-base",
       },

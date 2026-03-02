@@ -24,7 +24,7 @@
     "@stratum-index/typescript-config": "workspace:*",
     "@stratum-index/vitest-config": "workspace:*",
     "eslint": "^10.0.2",
-    "typescript": "5.9.2",
+    "typescript": "5.9.3",
     "vitest": "^4.0.18"
   }
 }

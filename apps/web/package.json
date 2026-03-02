@@ -21,8 +21,8 @@
     "@stratum-index/ui": "workspace:*",
     "@stratum-index/utils": "workspace:*",
     "@tanstack/react-query": "^5.90.21",
-    "better-auth": "^1.5.0",
-    "next": "16.1.5",
+    "better-auth": "^1.5.1",
+    "next": "16.1.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
@@ -33,14 +33,14 @@
     "@stratum-index/tailwind-config": "workspace:*",
     "@stratum-index/typescript-config": "workspace:*",
     "@stratum-index/vitest-config": "workspace:*",
-    "@tailwindcss/postcss": "^4.1.1",
+    "@tailwindcss/postcss": "^4.2.1",
     "@types/node": "^22.15.3",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "^10.0.2",
     "jsdom": "^27.0.1",
     "tailwindcss": "^4.2.1",
-    "typescript": "5.9.2",
+    "typescript": "5.9.3",
     "vitest": "^4.0.18"
   }
 }

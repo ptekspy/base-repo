@@ -127,15 +127,17 @@ export const GlobalNav = ({ siteName = "Placeholder SaaS", authState }: GlobalNa
                       {link.label}
                     </a>
                   ))}
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="sm"
                     role="menuitem"
                     onClick={handleSignOut}
                     data-testid="nav-sign-out"
-                    className="mt-1 w-full rounded-sm px-3 py-2 text-left text-sm font-medium text-error-600 transition-colors hover:bg-error-50 dark:text-error-500 dark:hover:bg-error-100/20"
+                    className="mt-1 w-full justify-start text-error-600 hover:bg-error-50 hover:text-error-600 dark:text-error-500 dark:hover:bg-error-100/20 dark:hover:text-error-500"
                   >
                     {signOutMutation.isPending ? "Signing out..." : "Sign out"}
-                  </button>
+                  </Button>
                 </div>
               ) : null}
             </div>
@@ -207,14 +209,16 @@ export const GlobalNav = ({ siteName = "Placeholder SaaS", authState }: GlobalNa
                   {link.label}
                 </a>
               ))}
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={handleSignOut}
                 data-testid="mobile-nav-sign-out"
-                className="mt-1 block w-full rounded-sm px-3 py-2 text-left text-sm font-medium text-error-600 transition-colors hover:bg-error-50 dark:text-error-500 dark:hover:bg-error-100/20"
+                className="mt-1 w-full justify-start text-error-600 hover:bg-error-50 hover:text-error-600 dark:text-error-500 dark:hover:bg-error-100/20 dark:hover:text-error-500"
               >
                 {signOutMutation.isPending ? "Signing out..." : "Sign out"}
-              </button>
+              </Button>
             </>
           )}
         </nav>

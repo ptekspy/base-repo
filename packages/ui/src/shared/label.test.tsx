@@ -7,7 +7,7 @@ describe("Label", () => {
   it("renders base classes and text", () => {
     const markup = renderToStaticMarkup(<Label htmlFor="email">Email</Label>);
 
-    expect(markup).toContain("text-slate-700");
+    expect(markup).toContain("text-muted");
     expect(markup).toContain("Email");
   });
 

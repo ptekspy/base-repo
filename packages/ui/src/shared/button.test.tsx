@@ -11,7 +11,7 @@ describe("Button", () => {
       </Button>,
     );
 
-    expect(markup).toContain("border-slate-300");
+    expect(markup).toContain("bg-secondary-100");
     expect(markup).toContain("h-9");
     expect(markup).toContain("Secondary");
   });

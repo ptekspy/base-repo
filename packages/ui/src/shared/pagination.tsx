@@ -26,8 +26,8 @@ export const Pagination = ({
   const canGoNext = offset + safeLimit < total && !isPending;
 
   return (
-    <div className="flex items-center justify-between gap-3">
-      <p className="text-sm text-slate-600">
+    <div className="flex flex-col gap-3 rounded-md border border-border bg-surface-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm font-medium text-muted">
         Page {currentPage} of {totalPages}
       </p>
 

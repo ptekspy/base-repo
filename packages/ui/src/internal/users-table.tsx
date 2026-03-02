@@ -28,6 +28,22 @@ const formatDate = (value: string): string => {
   return parsed.toLocaleString();
 };
 
+const roleTone = (role: string | null): string => {
+  if (role === "admin") {
+    return "border-info-300 bg-info-50 text-info-700 dark:border-info-600 dark:bg-info-100/20 dark:text-info-500";
+  }
+
+  return "border-border bg-surface-2 text-muted";
+};
+
+const bannedTone = (isBanned: boolean): string => {
+  if (isBanned) {
+    return "border-error-300 bg-error-50 text-error-600 dark:border-error-600 dark:bg-error-100/20 dark:text-error-500";
+  }
+
+  return "border-success-300 bg-success-50 text-success-700 dark:border-success-600 dark:bg-success-100/20 dark:text-success-500";
+};
+
 export const UsersTable = ({
   initialSearch = "",
   initialLimit = 10,
@@ -61,51 +77,58 @@ export const UsersTable = ({
 
   return (
     <section className="space-y-6">
-      <form className="flex flex-col gap-3 sm:flex-row" onSubmit={handleSearchSubmit}>
-        <Input
-          value={searchValue}
-          onChange={(event) => setSearchValue(event.target.value)}
-          placeholder="Search by email"
-          aria-label="Search users by email"
-          className="sm:max-w-sm"
-        />
+      <div className="rounded-lg border border-border bg-surface p-4 shadow-soft sm:p-5">
+        <form className="flex flex-col gap-3 lg:flex-row lg:items-end" onSubmit={handleSearchSubmit}>
+          <div className="w-full max-w-xl space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+              User Search
+            </p>
+            <Input
+              value={searchValue}
+              onChange={(event) => setSearchValue(event.target.value)}
+              placeholder="Search by email"
+              aria-label="Search users by email"
+            />
+          </div>
 
-        <div className="flex gap-2">
-          <Button type="submit" variant="secondary">
-            Search
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button type="submit" variant="secondary" size="md">
+              Search
+            </Button>
 
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => {
-              setSearchValue("");
-              setAppliedSearch("");
-              setOffset(0);
-            }}
-          >
-            Clear
-          </Button>
-        </div>
-      </form>
+            <Button
+              type="button"
+              variant="ghost"
+              size="md"
+              onClick={() => {
+                setSearchValue("");
+                setAppliedSearch("");
+                setOffset(0);
+              }}
+            >
+              Clear
+            </Button>
+          </div>
+        </form>
+      </div>
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200">
-        <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-          <thead className="bg-slate-50">
-            <tr>
-              <th className="px-4 py-3 font-semibold text-slate-700">ID</th>
-              <th className="px-4 py-3 font-semibold text-slate-700">Name</th>
-              <th className="px-4 py-3 font-semibold text-slate-700">Email</th>
-              <th className="px-4 py-3 font-semibold text-slate-700">Role</th>
-              <th className="px-4 py-3 font-semibold text-slate-700">Banned</th>
-              <th className="px-4 py-3 font-semibold text-slate-700">Created</th>
+      <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-soft">
+        <table className="min-w-full text-left text-sm">
+          <thead className="bg-surface-2">
+            <tr className="text-xs uppercase tracking-[0.1em] text-muted">
+              <th className="px-4 py-3 font-semibold">ID</th>
+              <th className="px-4 py-3 font-semibold">Name</th>
+              <th className="px-4 py-3 font-semibold">Email</th>
+              <th className="px-4 py-3 font-semibold">Role</th>
+              <th className="px-4 py-3 font-semibold">Banned</th>
+              <th className="px-4 py-3 font-semibold">Created</th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-100 bg-white">
+          <tbody>
             {usersQuery.isLoading ? (
               <tr>
-                <td className="px-4 py-6 text-slate-600" colSpan={6}>
+                <td className="px-4 py-8 text-muted" colSpan={6}>
                   Loading users...
                 </td>
               </tr>
@@ -113,7 +136,7 @@ export const UsersTable = ({
 
             {usersQuery.isError ? (
               <tr>
-                <td className="px-4 py-6 text-red-700" colSpan={6}>
+                <td className="px-4 py-8 text-error-600 dark:text-error-500" colSpan={6}>
                   Unable to load users.
                 </td>
               </tr>
@@ -121,7 +144,7 @@ export const UsersTable = ({
 
             {!usersQuery.isLoading && !usersQuery.isError && !hasUsers ? (
               <tr>
-                <td className="px-4 py-6 text-slate-600" colSpan={6}>
+                <td className="px-4 py-8 text-muted" colSpan={6}>
                   No users found.
                 </td>
               </tr>
@@ -131,13 +154,27 @@ export const UsersTable = ({
               !usersQuery.isError &&
               hasUsers &&
               users.map((user) => (
-                <tr key={user.id}>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-600">{user.id}</td>
-                  <td className="px-4 py-3 text-slate-900">{user.name}</td>
-                  <td className="px-4 py-3 text-slate-700">{user.email}</td>
-                  <td className="px-4 py-3 text-slate-700">{user.role ?? "user"}</td>
-                  <td className="px-4 py-3 text-slate-700">{user.banned ? "Yes" : "No"}</td>
-                  <td className="px-4 py-3 text-slate-700">{formatDate(user.createdAt)}</td>
+                <tr key={user.id} className="border-t border-border text-foreground transition-colors hover:bg-surface-2">
+                  <td className="max-w-[15rem] truncate px-4 py-3 font-mono text-xs text-muted">
+                    {user.id}
+                  </td>
+                  <td className="px-4 py-3 font-semibold">{user.name}</td>
+                  <td className="px-4 py-3 text-muted">{user.email}</td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] ${roleTone(user.role)}`}
+                    >
+                      {user.role ?? "user"}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] ${bannedTone(user.banned)}`}
+                    >
+                      {user.banned ? "yes" : "no"}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-muted">{formatDate(user.createdAt)}</td>
                 </tr>
               ))}
           </tbody>

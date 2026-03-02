@@ -22,10 +22,10 @@ export default async function DashboardPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-3 px-6 py-10">
-      <h1 className="text-2xl font-semibold text-slate-900">
+      <h1 className="text-2xl font-semibold text-foreground">
         Welcome Admin {session.user.name}
       </h1>
-      <a className="text-sm font-medium text-slate-900 underline" href="/internal/users">
+      <a className="text-sm font-medium text-primary underline" href="/internal/users">
         View all users
       </a>
     </main>

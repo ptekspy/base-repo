@@ -7,7 +7,7 @@ describe("Input", () => {
   it("renders base input styles", () => {
     const markup = renderToStaticMarkup(<Input placeholder="Email" />);
 
-    expect(markup).toContain("border-slate-300");
+    expect(markup).toContain("border-border");
     expect(markup).toContain("placeholder=\"Email\"");
   });
 

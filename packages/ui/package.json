@@ -5,12 +5,15 @@
   "exports": {
     "./button": "./src/shared/button.tsx",
     "./shared/button": "./src/shared/button.tsx",
+    "./shared/global-nav": "./src/shared/global-nav.tsx",
     "./shared/input": "./src/shared/input.tsx",
     "./shared/label": "./src/shared/label.tsx",
     "./shared/pagination": "./src/shared/pagination.tsx",
+    "./shared/theme-toggle": "./src/shared/theme-toggle.tsx",
     "./auth/sign-in-form": "./src/auth/sign-in-form.tsx",
     "./auth/sign-up-form": "./src/auth/sign-up-form.tsx",
-    "./internal/users-table": "./src/internal/users-table.tsx"
+    "./internal/users-table": "./src/internal/users-table.tsx",
+    "./styles/theme.css": "./src/styles/theme.css"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",

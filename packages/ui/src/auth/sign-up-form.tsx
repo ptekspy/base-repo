@@ -60,8 +60,8 @@ export const SignUpForm = () => {
   };
 
   return (
-    <form className="space-y-4" onSubmit={handleSubmit}>
-      <div className="space-y-2">
+    <form className="space-y-5" onSubmit={handleSubmit}>
+      <div className="space-y-2.5">
         <Label htmlFor="sign-up-name" required>
           Name
         </Label>
@@ -75,7 +75,7 @@ export const SignUpForm = () => {
         />
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <Label htmlFor="sign-up-email" required>
           Email
         </Label>
@@ -90,7 +90,7 @@ export const SignUpForm = () => {
         />
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <Label htmlFor="sign-up-password" required>
           Password
         </Label>
@@ -107,12 +107,12 @@ export const SignUpForm = () => {
       </div>
 
       {errorMessage ? (
-        <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="rounded-md border border-error-300 bg-error-50 px-3 py-2 text-sm font-medium text-error-600 dark:border-error-600 dark:bg-error-100/20 dark:text-error-500">
           {errorMessage}
         </p>
       ) : null}
 
-      <Button className="w-full" type="submit" disabled={signUpMutation.isPending}>
+      <Button className="w-full" size="lg" type="submit" disabled={signUpMutation.isPending}>
         {signUpMutation.isPending ? "Creating account..." : "Create account"}
       </Button>
     </form>

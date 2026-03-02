@@ -3,7 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@stratum-index/lib/className/cn";
 
-const labelVariants = cva("text-sm font-medium leading-none text-slate-700", {
+const labelVariants = cva(
+  "text-sm font-semibold uppercase tracking-[0.08em] leading-none text-muted",
+  {
   variants: {
     required: {
       true: "after:ml-1 after:text-red-600 after:content-['*']",

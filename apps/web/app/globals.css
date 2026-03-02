@@ -1,1 +1,72 @@
 @import "tailwindcss";
+@import "@stratum-index/ui/styles/theme.css";
+
+:root {
+  --ui-radius-sm: 0.45rem;
+  --ui-radius-md: 0.9rem;
+  --ui-radius-lg: 1.45rem;
+  --ui-radius-xl: 2rem;
+
+  --ui-color-primary-500: #0f766e;
+  --ui-color-primary-600: #0d665f;
+  --ui-color-primary-700: #0f5550;
+  --ui-color-primary-foreground: #ecfeff;
+
+  --ui-color-secondary-100: #dff4f2;
+  --ui-color-secondary-200: #c3ebe7;
+  --ui-color-secondary-300: #97ddd6;
+  --ui-color-secondary-700: #10413c;
+
+  --ui-color-info-500: #2563eb;
+  --ui-color-info-600: #1e51cf;
+  --ui-color-info-700: #2143a7;
+
+  --ui-color-success-500: #10955a;
+  --ui-color-error-500: #d63d5f;
+  --ui-color-warning-500: #c47d10;
+}
+
+.dark {
+  --ui-color-primary-500: #32d4c0;
+  --ui-color-primary-600: #59e0cf;
+  --ui-color-primary-700: #89ebe0;
+  --ui-color-primary-foreground: #042b28;
+
+  --ui-color-secondary-100: #153d53;
+  --ui-color-secondary-200: #225673;
+  --ui-color-secondary-300: #337295;
+  --ui-color-secondary-700: #c7e8ff;
+
+  --ui-color-info-500: #7fb0ff;
+  --ui-color-info-600: #a2c7ff;
+  --ui-color-info-700: #c4ddff;
+
+  --ui-color-success-500: #62d39f;
+  --ui-color-error-500: #f07e9e;
+  --ui-color-warning-500: #e6bc77;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(900px 430px at 8% -15%, color-mix(in srgb, var(--color-secondary-400) 28%, transparent), transparent),
+    radial-gradient(1100px 520px at 100% -30%, color-mix(in srgb, var(--color-info-400) 24%, transparent), transparent),
+    var(--color-background);
+  color: var(--color-foreground);
+}
+
+.dark body {
+  background:
+    radial-gradient(900px 430px at 8% -15%, color-mix(in srgb, var(--color-secondary-500) 25%, transparent), transparent),
+    radial-gradient(1100px 520px at 100% -30%, color-mix(in srgb, var(--color-info-500) 20%, transparent), transparent),
+    var(--color-background);
+}
+
+a {
+  color: inherit;
+}

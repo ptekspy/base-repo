@@ -35,13 +35,16 @@ export default async function InternalUsersPage() {
   await queryClient.prefetchQuery(getInternalUsersQueryOptions(initialQueryInput));
 
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-6 px-6 py-10">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-semibold text-slate-900">Internal users</h1>
-        <p className="text-sm text-slate-600">
-          Read-only view of all registered users in Better Auth.
+    <main className="mx-auto w-full max-w-7xl space-y-6 px-6 pb-18 pt-2">
+      <section className="rounded-lg border border-border bg-linear-to-br from-surface to-primary-50 p-6 shadow-strong sm:p-8 dark:from-surface dark:to-primary-100/20">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+          Internal Admin
         </p>
-      </div>
+        <h1 className="text-3xl font-semibold text-foreground sm:text-4xl">Users Directory</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+          Read-only access to Better Auth users with quick email search and paginated navigation.
+        </p>
+      </section>
 
       <HydrationBoundary state={dehydrate(queryClient)}>
         <UsersTable initialLimit={INITIAL_LIMIT} initialOffset={0} initialSearch="" />

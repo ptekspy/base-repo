@@ -6,19 +6,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@stratum-index/lib/className/cn";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-white",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary: "bg-slate-900 text-white hover:bg-slate-700",
+        primary:
+          "bg-primary text-primary-foreground shadow-soft hover:bg-primary-600",
         secondary:
-          "border border-slate-300 bg-white text-slate-900 hover:bg-slate-100",
-        ghost: "text-slate-700 hover:bg-slate-100",
+          "border border-secondary-300 bg-secondary-100 text-secondary-700 shadow-soft hover:bg-secondary-200",
+        ghost:
+          "border border-transparent bg-transparent text-muted hover:border-border hover:bg-surface-2 hover:text-foreground",
       },
       size: {
         sm: "h-9 px-3",
         md: "h-10 px-4",
-        lg: "h-11 px-6",
+        lg: "h-11 px-6 text-base",
       },
     },
     defaultVariants: {

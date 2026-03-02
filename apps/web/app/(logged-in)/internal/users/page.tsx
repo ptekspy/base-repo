@@ -39,12 +39,17 @@ export default async function InternalUsersPage() {
       <section className="rounded-lg border border-border bg-surface p-6 shadow-soft">
         <h2 className="text-2xl font-semibold text-foreground">Users Directory</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Read-only Better Auth users list with email search and paginated navigation.
+          Manage user access with role controls, ban tools, and secure account removal.
         </p>
       </section>
 
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <UsersTable initialLimit={INITIAL_LIMIT} initialOffset={0} initialSearch="" />
+        <UsersTable
+          initialLimit={INITIAL_LIMIT}
+          initialOffset={0}
+          initialSearch=""
+          currentUserId={session.user.id}
+        />
       </HydrationBoundary>
     </section>
   );

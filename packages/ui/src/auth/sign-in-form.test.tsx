@@ -1,10 +1,18 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-const { useMutationMock, signInEmailMutationOptionsMock } = vi.hoisted(() => ({
+const {
+  useMutationMock,
+  sendVerificationEmailMutationOptionsMock,
+  signInEmailMutationOptionsMock,
+} = vi.hoisted(() => ({
   useMutationMock: vi.fn(() => ({
     isPending: false,
     mutateAsync: vi.fn(),
+  })),
+  sendVerificationEmailMutationOptionsMock: vi.fn(() => ({
+    mutationKey: ["auth", "send-verification-email"],
+    mutationFn: vi.fn(),
   })),
   signInEmailMutationOptionsMock: vi.fn(() => ({
     mutationKey: ["auth", "sign-in", "email"],
@@ -17,6 +25,7 @@ vi.mock("@tanstack/react-query", () => ({
 }));
 
 vi.mock("@stratum-index/query/auth", () => ({
+  sendVerificationEmailMutationOptions: sendVerificationEmailMutationOptionsMock,
   signInEmailMutationOptions: signInEmailMutationOptionsMock,
 }));
 
@@ -30,6 +39,7 @@ describe("SignInForm", () => {
     expect(markup).toContain("sign-in-password");
     expect(markup).toContain("Sign in");
     expect(signInEmailMutationOptionsMock).toHaveBeenCalledTimes(1);
-    expect(useMutationMock).toHaveBeenCalledTimes(1);
+    expect(sendVerificationEmailMutationOptionsMock).toHaveBeenCalledTimes(1);
+    expect(useMutationMock).toHaveBeenCalledTimes(2);
   });
 });

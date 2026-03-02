@@ -1,3 +1,4 @@
+@import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -220,6 +221,12 @@
   --spacing-22: var(--ui-space-22);
   --spacing-26: var(--ui-space-26);
   --spacing-30: var(--ui-space-30);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
 
   --radius-sm: var(--ui-radius-sm);
   --radius-md: var(--ui-radius-md);

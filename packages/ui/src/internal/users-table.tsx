@@ -25,7 +25,7 @@ const formatDate = (value: string): string => {
     return "-";
   }
 
-  return parsed.toLocaleString();
+  return parsed.toISOString().replace("T", " ").slice(0, 19) + " UTC";
 };
 
 const roleTone = (role: string | null): string => {
@@ -88,6 +88,7 @@ export const UsersTable = ({
               onChange={(event) => setSearchValue(event.target.value)}
               placeholder="Search by email"
               aria-label="Search users by email"
+              data-testid="internal-users-search"
             />
           </div>
 
@@ -113,7 +114,7 @@ export const UsersTable = ({
       </div>
 
       <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-soft">
-        <table className="min-w-full text-left text-sm">
+        <table className="min-w-full text-left text-sm" data-testid="internal-users-table">
           <thead className="bg-surface-2">
             <tr className="text-xs uppercase tracking-[0.1em] text-muted">
               <th className="px-4 py-3 font-semibold">ID</th>

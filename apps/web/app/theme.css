@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ui-color-background: #f6f8ff;
+  --ui-color-foreground: #0f172a;
+  --ui-color-surface: #ffffff;
+  --ui-color-surface-2: #eef2ff;
+  --ui-color-border: #d6def6;
+  --ui-color-muted: #55627f;
+
+  --ui-color-primary-50: #ecf2ff;
+  --ui-color-primary-100: #dce7ff;
+  --ui-color-primary-200: #bfd2ff;
+  --ui-color-primary-300: #95b4ff;
+  --ui-color-primary-400: #648fff;
+  --ui-color-primary-500: #3f6dff;
+  --ui-color-primary-600: #2752ea;
+  --ui-color-primary-700: #1f42be;
+  --ui-color-primary-foreground: #f8fbff;
+
+  --ui-color-secondary-50: #ecfffb;
+  --ui-color-secondary-100: #cffcf2;
+  --ui-color-secondary-200: #a7f5e7;
+  --ui-color-secondary-300: #73e8d5;
+  --ui-color-secondary-400: #3cd4bb;
+  --ui-color-secondary-500: #10b89a;
+  --ui-color-secondary-600: #0d947d;
+  --ui-color-secondary-700: #0f6e5f;
+  --ui-color-secondary-foreground: #052924;
+
+  --ui-color-success-50: #ebfff4;
+  --ui-color-success-100: #cdfde0;
+  --ui-color-success-200: #9af4c1;
+  --ui-color-success-300: #5de69b;
+  --ui-color-success-400: #2bd17a;
+  --ui-color-success-500: #17b263;
+  --ui-color-success-600: #0f8f4f;
+  --ui-color-success-700: #0e6a3e;
+
+  --ui-color-error-50: #fff1f3;
+  --ui-color-error-100: #ffe0e5;
+  --ui-color-error-200: #ffc5ce;
+  --ui-color-error-300: #ff9ba9;
+  --ui-color-error-400: #ff6f84;
+  --ui-color-error-500: #ef4760;
+  --ui-color-error-600: #d7354e;
+  --ui-color-error-700: #b72640;
+
+  --ui-color-warning-50: #fff8e8;
+  --ui-color-warning-100: #ffefc3;
+  --ui-color-warning-200: #ffe08f;
+  --ui-color-warning-300: #ffc954;
+  --ui-color-warning-400: #f5ad1f;
+  --ui-color-warning-500: #d98b10;
+  --ui-color-warning-600: #b66d0c;
+  --ui-color-warning-700: #8f530f;
+
+  --ui-color-info-50: #ebf5ff;
+  --ui-color-info-100: #d8ebff;
+  --ui-color-info-200: #badbff;
+  --ui-color-info-300: #8dc4ff;
+  --ui-color-info-400: #5ca6ff;
+  --ui-color-info-500: #3182f6;
+  --ui-color-info-600: #1f64dc;
+  --ui-color-info-700: #1f4fb1;
+
+  --ui-space-18: 4.5rem;
+  --ui-space-22: 5.5rem;
+  --ui-space-26: 6.5rem;
+  --ui-space-30: 7.5rem;
+
+  --ui-radius-sm: 0.5rem;
+  --ui-radius-md: 0.85rem;
+  --ui-radius-lg: 1.25rem;
+  --ui-radius-xl: 1.75rem;
+
+  --ui-shadow-soft: 0 14px 32px -18px rgb(34 63 141 / 0.35);
+  --ui-shadow-strong: 0 34px 70px -36px rgb(18 35 90 / 0.5);
+}
+
+.dark {
+  --ui-color-background: #060f23;
+  --ui-color-foreground: #e4ecff;
+  --ui-color-surface: #0f1e3f;
+  --ui-color-surface-2: #16284d;
+  --ui-color-border: #294474;
+  --ui-color-muted: #9fb2db;
+
+  --ui-color-primary-50: #102654;
+  --ui-color-primary-100: #143172;
+  --ui-color-primary-200: #1c458f;
+  --ui-color-primary-300: #2d60ba;
+  --ui-color-primary-400: #4a7de3;
+  --ui-color-primary-500: #7aa8ff;
+  --ui-color-primary-600: #9dc0ff;
+  --ui-color-primary-700: #bfd5ff;
+  --ui-color-primary-foreground: #08162f;
+
+  --ui-color-secondary-50: #0b322d;
+  --ui-color-secondary-100: #0f443d;
+  --ui-color-secondary-200: #156057;
+  --ui-color-secondary-300: #1f7a6f;
+  --ui-color-secondary-400: #2ca392;
+  --ui-color-secondary-500: #45c6ae;
+  --ui-color-secondary-600: #74dfcb;
+  --ui-color-secondary-700: #a0efe0;
+  --ui-color-secondary-foreground: #06211e;
+
+  --ui-color-success-50: #093220;
+  --ui-color-success-100: #0d472d;
+  --ui-color-success-200: #14613e;
+  --ui-color-success-300: #1f7f53;
+  --ui-color-success-400: #2ea86e;
+  --ui-color-success-500: #48c487;
+  --ui-color-success-600: #79ddb0;
+  --ui-color-success-700: #a6eed0;
+
+  --ui-color-error-50: #38131f;
+  --ui-color-error-100: #532031;
+  --ui-color-error-200: #732b42;
+  --ui-color-error-300: #94405a;
+  --ui-color-error-400: #ba5774;
+  --ui-color-error-500: #dd7593;
+  --ui-color-error-600: #f39ab1;
+  --ui-color-error-700: #ffbdca;
+
+  --ui-color-warning-50: #35260a;
+  --ui-color-warning-100: #4d3810;
+  --ui-color-warning-200: #684f17;
+  --ui-color-warning-300: #876723;
+  --ui-color-warning-400: #ac8434;
+  --ui-color-warning-500: #d3a44d;
+  --ui-color-warning-600: #e7c478;
+  --ui-color-warning-700: #f7dda8;
+
+  --ui-color-info-50: #0f2948;
+  --ui-color-info-100: #153964;
+  --ui-color-info-200: #1d5187;
+  --ui-color-info-300: #286bae;
+  --ui-color-info-400: #3888d3;
+  --ui-color-info-500: #55a7f1;
+  --ui-color-info-600: #88c2ff;
+  --ui-color-info-700: #b3dbff;
+
+  --ui-shadow-soft: 0 18px 42px -24px rgb(4 11 25 / 0.85);
+  --ui-shadow-strong: 0 35px 75px -35px rgb(2 8 20 / 0.95);
+}
+
+@theme inline {
+  --color-background: var(--ui-color-background);
+  --color-foreground: var(--ui-color-foreground);
+  --color-surface: var(--ui-color-surface);
+  --color-surface-2: var(--ui-color-surface-2);
+  --color-border: var(--ui-color-border);
+  --color-muted: var(--ui-color-muted);
+
+  --color-primary: var(--ui-color-primary-500);
+  --color-primary-50: var(--ui-color-primary-50);
+  --color-primary-100: var(--ui-color-primary-100);
+  --color-primary-200: var(--ui-color-primary-200);
+  --color-primary-300: var(--ui-color-primary-300);
+  --color-primary-400: var(--ui-color-primary-400);
+  --color-primary-500: var(--ui-color-primary-500);
+  --color-primary-600: var(--ui-color-primary-600);
+  --color-primary-700: var(--ui-color-primary-700);
+  --color-primary-foreground: var(--ui-color-primary-foreground);
+
+  --color-secondary: var(--ui-color-secondary-500);
+  --color-secondary-50: var(--ui-color-secondary-50);
+  --color-secondary-100: var(--ui-color-secondary-100);
+  --color-secondary-200: var(--ui-color-secondary-200);
+  --color-secondary-300: var(--ui-color-secondary-300);
+  --color-secondary-400: var(--ui-color-secondary-400);
+  --color-secondary-500: var(--ui-color-secondary-500);
+  --color-secondary-600: var(--ui-color-secondary-600);
+  --color-secondary-700: var(--ui-color-secondary-700);
+  --color-secondary-foreground: var(--ui-color-secondary-foreground);
+
+  --color-success: var(--ui-color-success-500);
+  --color-success-50: var(--ui-color-success-50);
+  --color-success-100: var(--ui-color-success-100);
+  --color-success-200: var(--ui-color-success-200);
+  --color-success-300: var(--ui-color-success-300);
+  --color-success-400: var(--ui-color-success-400);
+  --color-success-500: var(--ui-color-success-500);
+  --color-success-600: var(--ui-color-success-600);
+  --color-success-700: var(--ui-color-success-700);
+
+  --color-error: var(--ui-color-error-500);
+  --color-error-50: var(--ui-color-error-50);
+  --color-error-100: var(--ui-color-error-100);
+  --color-error-200: var(--ui-color-error-200);
+  --color-error-300: var(--ui-color-error-300);
+  --color-error-400: var(--ui-color-error-400);
+  --color-error-500: var(--ui-color-error-500);
+  --color-error-600: var(--ui-color-error-600);
+  --color-error-700: var(--ui-color-error-700);
+
+  --color-warning: var(--ui-color-warning-500);
+  --color-warning-50: var(--ui-color-warning-50);
+  --color-warning-100: var(--ui-color-warning-100);
+  --color-warning-200: var(--ui-color-warning-200);
+  --color-warning-300: var(--ui-color-warning-300);
+  --color-warning-400: var(--ui-color-warning-400);
+  --color-warning-500: var(--ui-color-warning-500);
+  --color-warning-600: var(--ui-color-warning-600);
+  --color-warning-700: var(--ui-color-warning-700);
+
+  --color-info: var(--ui-color-info-500);
+  --color-info-50: var(--ui-color-info-50);
+  --color-info-100: var(--ui-color-info-100);
+  --color-info-200: var(--ui-color-info-200);
+  --color-info-300: var(--ui-color-info-300);
+  --color-info-400: var(--ui-color-info-400);
+  --color-info-500: var(--ui-color-info-500);
+  --color-info-600: var(--ui-color-info-600);
+  --color-info-700: var(--ui-color-info-700);
+
+  --spacing-18: var(--ui-space-18);
+  --spacing-22: var(--ui-space-22);
+  --spacing-26: var(--ui-space-26);
+  --spacing-30: var(--ui-space-30);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  --radius-xl: var(--ui-radius-xl);
+
+  --shadow-soft: var(--ui-shadow-soft);
+  --shadow-strong: var(--ui-shadow-strong);
+}

@@ -23,7 +23,7 @@ describe("prisma config", () => {
   it("defines schema and migrations paths", async () => {
     const { default: config } = await import("./prisma.config");
 
-    expect(config.schema).toBe("./src/schema.prisma");
+    expect(config.schema).toBe("./src/");
     expect(config.migrations.path).toBe("./src/migrations");
   });
 

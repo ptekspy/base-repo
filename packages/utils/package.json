@@ -3,7 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./number/isEven": "./src/number/isEven.ts"
+    "./number/isEven": "./src/number/isEven.ts",
+    "./site/brand": "./src/site/brand.ts",
+    "./site/navigation": "./src/site/navigation.ts",
+    "./site/footer": "./src/site/footer.ts",
+    "./site/home": "./src/site/home.ts",
+    "./site/features": "./src/site/features.ts",
+    "./site/pricing": "./src/site/pricing.ts",
+    "./site/legal": "./src/site/legal.ts",
+    "./site/contact": "./src/site/contact.ts",
+    "./site/sidebar": "./src/site/sidebar.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",

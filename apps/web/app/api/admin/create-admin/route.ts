@@ -1,45 +1,51 @@
 import { auth } from "@stratum-index/auth";
-import type { NextRequest } from "next/server";
+import { prisma } from "@stratum-index/prisma/server";
 
+const isUserAlreadyExistsError = (error: unknown): boolean => {
+  if (!(error instanceof Error)) {
+    return false;
+  }
 
-export const GET = async (req: NextRequest) => {
-    if (process.env.ALLOW_ADMIN_CREATION !== "true") {
-        return new Response("Admin creation is disabled", { status: 403 });
-    }
+  const message = error.message.toLowerCase();
+  return message.includes("already exists") || message.includes("already in use");
+};
 
-    const email = process.env.ADMIN_EMAIL;
-    const password = process.env.ADMIN_PASSWORD;
-    const name = process.env.ADMIN_NAME
+export const GET = async () => {
+  if (process.env.ALLOW_ADMIN_CREATION !== "true") {
+    return new Response("Admin creation is disabled", { status: 403 });
+  }
 
-    if (!email || !password || !name) {
-        return new Response("Admin credentials not set", { status: 500 });
-    }
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  const name = process.env.ADMIN_NAME;
 
-    const existingUser = await auth.api.listUsers({
-        query: {
-            filterField: "email",
-            filterValue: email,
-        },
-        headers: req.headers,
+  if (!email || !password || !name) {
+    return new Response("Admin credentials not set", { status: 500 });
+  }
+
+  try {
+    await auth.api.createUser({
+      body: {
+        email,
+        password,
+        name,
+        role: "admin",
+      },
     });
-
-    if (existingUser) {
-        return new Response("Admin user already exists", { status: 200 });
+  } catch (error) {
+    if (!isUserAlreadyExistsError(error)) {
+      throw error;
     }
+  }
 
-    const user = await auth.api.createUser({
-        body: {
-            email: email, // required
-            password: password, // required
-            name: name, // required
-            role: "admin",
-        },
-    });
+  await prisma.user.updateMany({
+    where: { email },
+    data: {
+      role: "admin",
+      emailVerified: true,
+      name,
+    },
+  });
 
-    if (!user) {
-        return new Response("Failed to create admin user", { status: 500 });
-    }
-
-    return new Response(`Admin user ${email} created successfully`, { status: 201 });
-
-}
+  return new Response(`Admin user ${email} is available`, { status: 200 });
+};

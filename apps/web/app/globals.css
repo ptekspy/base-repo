@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@stratum-index/ui/styles/theme.css";
+@import "./theme.css";
 
 :root {
   --ui-radius-sm: 0.45rem;

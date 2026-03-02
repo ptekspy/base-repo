@@ -3,7 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 
-import { signUpEmailMutationOptions } from "@stratum-index/query/auth";
+import {
+  sendVerificationEmailMutationOptions,
+  signUpEmailMutationOptions,
+} from "@stratum-index/query/auth";
 
 import { Button } from "../shared/button";
 import { Input } from "../shared/input";
@@ -16,11 +19,11 @@ const getMutationErrorMessage = (value: unknown): string | null => {
     return null;
   }
 
-  if ("error" in value) {
-    const error = (value as { error?: { message?: string | null } | null }).error;
-    if (error?.message) {
-      return error.message;
-    }
+  if (
+    "error" in value &&
+    (value as { error?: { message?: string | null } | null }).error?.message
+  ) {
+    return (value as { error: { message: string } }).error.message;
   }
 
   return null;
@@ -31,19 +34,22 @@ export const SignUpForm = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const signUpMutation = useMutation(signUpEmailMutationOptions());
+  const sendVerificationMutation = useMutation(sendVerificationEmailMutationOptions());
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
+    setStatusMessage(null);
 
     try {
       const result = await signUpMutation.mutateAsync({
         name,
         email,
         password,
-        callbackURL: "/dashboard",
+        callbackURL: "/verify-email",
       });
 
       const mutationErrorMessage = getMutationErrorMessage(result);
@@ -52,15 +58,33 @@ export const SignUpForm = () => {
         return;
       }
 
-      window.location.assign("/dashboard");
+      setStatusMessage(
+        "Account created. Check your inbox for a verification email before signing in.",
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : null;
       setErrorMessage(message ?? DEFAULT_SIGN_UP_ERROR);
     }
   };
 
+  const handleResendVerification = async () => {
+    setErrorMessage(null);
+
+    try {
+      await sendVerificationMutation.mutateAsync({
+        email: email.trim(),
+        callbackURL: "/verify-email",
+      });
+
+      setStatusMessage("Verification email sent. Check your inbox.");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to send verification email.";
+      setErrorMessage(message);
+    }
+  };
+
   return (
-    <form className="space-y-5" onSubmit={handleSubmit}>
+    <form className="space-y-5" onSubmit={handleSubmit} data-testid="sign-up-form">
       <div className="space-y-2.5">
         <Label htmlFor="sign-up-name" required>
           Name
@@ -72,6 +96,7 @@ export const SignUpForm = () => {
           placeholder="Your name"
           autoComplete="name"
           required
+          data-testid="sign-up-name"
         />
       </div>
 
@@ -87,6 +112,7 @@ export const SignUpForm = () => {
           placeholder="you@example.com"
           autoComplete="email"
           required
+          data-testid="sign-up-email"
         />
       </div>
 
@@ -103,6 +129,7 @@ export const SignUpForm = () => {
           autoComplete="new-password"
           minLength={8}
           required
+          data-testid="sign-up-password"
         />
       </div>
 
@@ -112,7 +139,31 @@ export const SignUpForm = () => {
         </p>
       ) : null}
 
-      <Button className="w-full" size="lg" type="submit" disabled={signUpMutation.isPending}>
+      {statusMessage ? (
+        <p className="rounded-md border border-success-300 bg-success-50 px-3 py-2 text-sm font-medium text-success-700 dark:border-success-600 dark:bg-success-100/20 dark:text-success-500">
+          {statusMessage}
+        </p>
+      ) : null}
+
+      {statusMessage && email.trim().length > 0 ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={handleResendVerification}
+          disabled={sendVerificationMutation.isPending}
+        >
+          {sendVerificationMutation.isPending ? "Sending verification..." : "Resend verification email"}
+        </Button>
+      ) : null}
+
+      <Button
+        className="w-full"
+        size="lg"
+        type="submit"
+        data-testid="sign-up-submit"
+        disabled={signUpMutation.isPending}
+      >
         {signUpMutation.isPending ? "Creating account..." : "Create account"}
       </Button>
     </form>

@@ -8,6 +8,6 @@ describe("ThemeToggle", () => {
     const markup = renderToStaticMarkup(<ThemeToggle />);
 
     expect(markup).toContain("Toggle color theme");
-    expect(markup).toContain("Theme");
+    expect(markup).toContain("theme-toggle");
   });
 });

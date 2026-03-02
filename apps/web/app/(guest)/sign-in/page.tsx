@@ -14,7 +14,7 @@ export default async function SignInPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-12rem)] w-full max-w-6xl items-center px-4 pb-16 pt-10 sm:px-6">
+    <main className="mx-auto flex min-h-[calc(100vh-12rem)] w-full max-w-6xl items-center px-4 pb-16 pt-10 md:px-6">
       <div className="grid w-full gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="hidden rounded-lg border border-border bg-linear-to-br from-surface to-secondary-50 p-8 shadow-strong dark:from-surface dark:to-secondary-100/20 lg:block">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Welcome back</p>
@@ -26,7 +26,7 @@ export default async function SignInPage() {
           </p>
         </section>
 
-        <section className="rounded-lg border border-border bg-surface p-6 shadow-strong sm:p-8">
+        <section className="rounded-lg border border-border bg-surface p-6 shadow-strong md:p-8">
           <div className="mb-7 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Account access</p>
             <h2 className="text-3xl font-semibold text-foreground">Sign in</h2>

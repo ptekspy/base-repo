@@ -9,10 +9,10 @@ import {
 
 export default function HomePage() {
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-14 px-4 pb-20 pt-10 sm:px-6">
-      <section className="rounded-lg border border-border bg-linear-to-br from-surface to-info-50 p-8 shadow-strong dark:from-surface dark:to-info-100/20 sm:p-10">
+    <main className="mx-auto w-full max-w-7xl space-y-14 px-4 pb-20 pt-10 md:px-6">
+      <section className="rounded-lg border border-border bg-linear-to-br from-surface to-info-50 p-8 shadow-strong dark:from-surface dark:to-info-100/20 md:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{homeHero.eyebrow}</p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
+        <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-foreground md:text-5xl">
           {homeHero.title}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">{homeHero.description}</p>
@@ -35,7 +35,7 @@ export default function HomePage() {
 
       <section className="space-y-4">
         <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{homeSocialProof.title}</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {homeSocialProof.logos.map((logo) => (
             <p
               key={logo}
@@ -70,7 +70,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-border bg-linear-to-br from-surface to-secondary-50 p-8 shadow-strong dark:from-surface dark:to-secondary-100/20 sm:p-10">
+      <section className="rounded-lg border border-border bg-linear-to-br from-surface to-secondary-50 p-8 shadow-strong dark:from-surface dark:to-secondary-100/20 md:p-10">
         <h2 className="max-w-3xl text-3xl font-semibold text-foreground">{homePrimaryCta.title}</h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{homePrimaryCta.description}</p>
         <a

@@ -2,7 +2,7 @@ import { featuresPageContent, marketingFeatures } from "@stratum-index/utils/sit
 
 export default function FeaturesPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-8 px-4 pb-20 pt-10 sm:px-6" data-testid="features-page">
+    <main className="mx-auto w-full max-w-7xl space-y-8 px-4 pb-20 pt-10 md:px-6" data-testid="features-page">
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{featuresPageContent.eyebrow}</p>
         <h1 className="text-4xl font-semibold text-foreground">{featuresPageContent.title}</h1>

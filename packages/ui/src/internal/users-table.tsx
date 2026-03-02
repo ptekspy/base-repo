@@ -77,7 +77,7 @@ export const UsersTable = ({
 
   return (
     <section className="space-y-6">
-      <div className="rounded-lg border border-border bg-surface p-4 shadow-soft sm:p-5">
+      <div className="rounded-lg border border-border bg-surface p-4 shadow-soft md:p-5">
         <form className="flex flex-col gap-3 lg:flex-row lg:items-end" onSubmit={handleSearchSubmit}>
           <div className="w-full max-w-xl space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">

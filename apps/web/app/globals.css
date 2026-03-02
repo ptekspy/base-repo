@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./theme.css";
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
+@source "../../../packages/utils/src/**/*.{ts,tsx}";
 
 :root {
   --ui-radius-sm: 0.45rem;

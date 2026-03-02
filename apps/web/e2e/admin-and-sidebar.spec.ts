@@ -28,10 +28,17 @@ test("admin user can access internal routes and sees internal nav entry", async 
   });
 
   await page.goto("/dashboard");
-  await page.getByTestId("mobile-nav-toggle").click();
-  await expect(
-    page.getByTestId("mobile-nav-panel").getByRole("link", { name: "Internal" }),
-  ).toBeVisible();
+
+  const mobileNavToggle = page.getByTestId("mobile-nav-toggle");
+  if (await mobileNavToggle.isVisible()) {
+    await mobileNavToggle.click();
+    await expect(
+      page.getByTestId("mobile-nav-panel").getByRole("link", { name: "Internal" }),
+    ).toBeVisible();
+  } else {
+    await page.getByTestId("user-menu-toggle").click();
+    await expect(page.getByRole("menu").getByRole("menuitem", { name: "Internal" })).toBeVisible();
+  }
 
   await page.goto("/internal");
   await expect(page).toHaveURL(/\/internal$/);

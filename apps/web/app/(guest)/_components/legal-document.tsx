@@ -7,7 +7,7 @@ interface LegalDocumentViewProps {
 
 export const LegalDocumentView = ({ document }: LegalDocumentViewProps) => {
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-7 px-4 pb-20 pt-10 sm:px-6">
+    <main className="mx-auto w-full max-w-4xl space-y-7 px-4 pb-20 pt-10 md:px-6">
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Legal</p>
         <h1 className="text-4xl font-semibold text-foreground">{document.title}</h1>

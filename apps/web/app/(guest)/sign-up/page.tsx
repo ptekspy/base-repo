@@ -14,9 +14,9 @@ export default async function SignUpPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-12rem)] w-full max-w-6xl items-center px-4 pb-16 pt-10 sm:px-6">
+    <main className="mx-auto flex min-h-[calc(100vh-12rem)] w-full max-w-6xl items-center px-4 pb-16 pt-10 md:px-6">
       <div className="grid w-full gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <section className="rounded-lg border border-border bg-surface p-6 shadow-strong sm:p-8">
+        <section className="rounded-lg border border-border bg-surface p-6 shadow-strong md:p-8">
           <div className="mb-7 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">New account</p>
             <h1 className="text-3xl font-semibold text-foreground">Create account</h1>

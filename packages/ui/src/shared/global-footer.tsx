@@ -3,7 +3,7 @@ import { footerSections } from "@stratum-index/utils/site/footer";
 
 export const GlobalFooter = () => {
   return (
-    <footer className="border-t border-border/80 bg-surface/70 px-4 py-10 sm:px-6">
+    <footer className="border-t border-border/80 bg-surface/70 px-4 py-10 md:px-6">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
         <section className="space-y-3">
           <p className="text-sm font-semibold tracking-wide text-foreground">{siteBrand.siteName}</p>

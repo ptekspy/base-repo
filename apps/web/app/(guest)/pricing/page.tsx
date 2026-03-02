@@ -2,7 +2,7 @@ import { pricingPageContent, pricingTiers } from "@stratum-index/utils/site/pric
 
 export default function PricingPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-8 px-4 pb-20 pt-10 sm:px-6" data-testid="pricing-page">
+    <main className="mx-auto w-full max-w-7xl space-y-8 px-4 pb-20 pt-10 md:px-6" data-testid="pricing-page">
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{pricingPageContent.eyebrow}</p>
         <h1 className="text-4xl font-semibold text-foreground">{pricingPageContent.title}</h1>

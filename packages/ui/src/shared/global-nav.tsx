@@ -55,11 +55,11 @@ export const GlobalNav = ({ siteName = "Placeholder SaaS", authState }: GlobalNa
     : [...userMenuLinks];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-surface/90 px-4 py-3 backdrop-blur-md sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-surface/90 px-4 py-3 backdrop-blur-md md:px-6">
       <div className="mx-auto flex w-full max-w-7xl items-center gap-4">
         <a href="/" className="inline-flex items-center gap-2">
           <span className="inline-flex h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
-          <span className="text-sm font-semibold tracking-[0.08em] text-foreground sm:text-base">
+          <span className="text-sm font-semibold tracking-[0.08em] text-foreground md:text-base">
             {siteName}
           </span>
         </a>

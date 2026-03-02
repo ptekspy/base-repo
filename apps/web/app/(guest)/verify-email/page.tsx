@@ -87,8 +87,8 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
   const ctaLabel = session ? "Continue to dashboard" : "Go to sign in";
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-12rem)] w-full max-w-3xl items-center px-4 pb-16 pt-10 sm:px-6">
-      <section className="w-full rounded-lg border border-border bg-surface p-6 shadow-strong sm:p-8" data-testid="verify-email-page">
+    <main className="mx-auto flex min-h-[calc(100vh-12rem)] w-full max-w-3xl items-center px-4 pb-16 pt-10 md:px-6">
+      <section className="w-full rounded-lg border border-border bg-surface p-6 shadow-strong md:p-8" data-testid="verify-email-page">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Email verification</p>
         <h1 className="mt-3 text-3xl font-semibold text-foreground">Verify email</h1>
 

@@ -3,7 +3,7 @@ import { siteBrand } from "@stratum-index/utils/site/brand";
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-6 px-4 pb-20 pt-10 sm:px-6" data-testid="contact-page">
+    <main className="mx-auto w-full max-w-4xl space-y-6 px-4 pb-20 pt-10 md:px-6" data-testid="contact-page">
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Support</p>
         <h1 className="text-4xl font-semibold text-foreground">{contactContent.title}</h1>
